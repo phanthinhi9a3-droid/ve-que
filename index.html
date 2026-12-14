@@ -1,0 +1,603 @@
+<title>Tiệm len và chart móc</title>
+<meta name="claude:search" content="Cửa hàng tiếng Việt bán len và chart móc len. Xem trước chart, chọn len theo màu, thêm vào đơn rồi chép tin nhắn đặt hàng, kèm hướng dẫn đọc chart và chọn len. Còn gọi là shop len, crochet pattern, sơ đồ móc.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* Layout: hero lệch trái, bảng ký hiệu dạng lưới thẻ nhỏ, hai chart lớn đặt trong khung có nền ô li. */
+:root{
+  --bg:#fff5f9; --surface:#ffffff; --fg:#4a3350; --muted:#85708a; --line:#f3d6e4;
+  --accent:#d6457f; --accent-fg:#ffffff; --yarn:#ff8fb3; --soft:#ffe3ef; --grid:#fbe6ef;
+  --f-display:"Baloo 2","Nunito",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#241a29; --surface:#2f2236; --fg:#fdeaf3; --muted:#c3a9c9; --line:#473552;
+  --accent:#ff8fb3; --accent-fg:#2a1330; --yarn:#ffb3cc; --soft:#3a2a43; --grid:#3a2a43; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#241a29; --surface:#2f2236; --fg:#fdeaf3; --muted:#c3a9c9; --line:#473552;
+  --accent:#ff8fb3; --accent-fg:#2a1330; --yarn:#ffb3cc; --soft:#3a2a43; --grid:#3a2a43; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.65;
+  padding-block:0 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:60rem;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.4rem,7vw,4rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+.hero{padding-top:calc(3rem + env(safe-area-inset-top,0px));padding-bottom:2rem;display:grid;gap:1.25rem}
+.eyebrow{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lead{max-width:40rem;font-size:1.1rem;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:.5rem}
+nav a{color:var(--fg);text-decoration:none;border:2px solid var(--line);padding:.4rem 1rem;border-radius:99px;font-size:.9rem;background:var(--surface)}
+nav a:hover,nav a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+section{padding-block:2.25rem;border-top:2px dashed var(--line);display:grid;gap:1.25rem}
+.intro{max-width:42rem;color:var(--muted)}
+.keys{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr))}
+.key{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:.9rem;display:grid;gap:.5rem;justify-items:start;min-width:0}
+.key svg{width:44px;height:44px;background:var(--soft);border-radius:14px;color:var(--fg)}
+.key b{font-family:var(--f-display);font-size:1rem}
+.key small{color:var(--muted);font-size:.85rem;line-height:1.4}
+.key .ab{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.rules{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.rules div{padding-left:1rem;border-left:3px solid var(--yarn)}
+.rules b{display:block}
+.rules p{color:var(--muted);font-size:.95rem}
+.chartbox{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1rem;overflow-x:auto}
+.chartbox svg{display:block;margin:0 auto;height:auto;color:var(--fg)}
+.chartbox text{font-family:var(--f-body);fill:var(--muted);font-size:11px}
+.written{display:grid;gap:.4rem;background:var(--soft);border-radius:20px;padding:1rem 1.25rem;font-size:.95rem}
+.written b{font-family:var(--f-display)}
+.written code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:36rem;font-size:.95rem}
+th,td{text-align:left;padding:.75rem 1rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums}
+.note{font-size:.88rem;color:var(--muted)}
+h3.sub{margin-top:.5rem}
+.tabs a[aria-current="page"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.tabs a{font-weight:600}
+.badge{display:inline-block;min-width:1.3em;text-align:center;background:var(--yarn);color:#fff;border-radius:99px;font-size:.75rem;padding:0 .4em;margin-left:.25rem}
+.subnav{display:flex;flex-wrap:wrap;gap:.5rem}
+.subnav a{color:var(--fg);text-decoration:none;border:1px solid var(--line);padding:.35rem .8rem;border-radius:99px;font-size:.88rem;background:var(--surface)}
+.subnav a:hover,.subnav a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{font:500 .9rem var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:.35rem .9rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section[id]{scroll-margin-top:1rem}
+.shop{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1rem;display:grid;gap:.6rem;align-content:start;min-width:0}
+.thumb{background:var(--soft);border-radius:14px;padding:.5rem;display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;color:var(--fg)}
+.thumb svg{max-width:100%;max-height:100%;width:auto;height:100%;color:var(--fg)}
+.thumb text{display:none}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem}
+.pill{font-size:.75rem;letter-spacing:.04em;border:1px solid var(--line);padding:.1rem .55rem;border-radius:99px;color:var(--muted)}
+.price{font-family:var(--f-display);font-weight:800;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.btn{background:var(--accent);color:var(--accent-fg);border:0;border-radius:99px;padding:.6rem 1.2rem;font:600 .95rem var(--f-body);cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,.sw:focus-visible,.rm:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.item .row{display:flex;justify-content:flex-end;align-items:center;gap:.75rem;flex-wrap:wrap}
+.swatches{display:flex;gap:.4rem;flex-wrap:wrap}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid var(--surface);outline:1px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{outline:2px solid var(--accent)}
+.swname{font-size:.85rem;color:var(--muted)}
+.order{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.basket{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.basket li{display:flex;justify-content:space-between;gap:.75rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.6rem .8rem}
+.basket .empty{color:var(--muted);background:transparent;border-style:dashed}
+.rm{background:none;border:0;color:var(--muted);font-size:1.2rem;cursor:pointer;line-height:1}
+.total{margin-top:.75rem}
+.msgbox{display:grid;gap:.5rem}
+.msgbox label{font-weight:600}
+textarea{width:100%;font:.9rem/1.5 var(--f-body);background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:.6rem;resize:vertical}
+.contact{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.contact div{display:grid;gap:.2rem;align-content:start;padding-left:1rem;border-left:3px solid var(--yarn)}
+.contact span{color:var(--muted);font-size:.95rem}
+.photo{aspect-ratio:4/3;border-radius:16px;background:var(--soft);border:2px dashed var(--line);display:grid;place-items:center;align-content:center;gap:.2rem;overflow:hidden;color:var(--muted);font-size:.85rem}
+.photo svg{width:56px;height:56px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ballhero{display:block}
+h1{color:var(--accent)}
+.pill{background:var(--soft);border-color:transparent;color:var(--fg)}
+@media (prefers-reduced-motion:no-preference){
+  .ballhero{animation:bob 3s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-6px) rotate(6deg)}}
+  .item{transition:transform .2s}.item:hover{transform:translateY(-3px) rotate(-.5deg)}
+}
+.hero{position:relative}
+.deco{position:absolute;pointer-events:none;opacity:.55}
+.d1{width:22px;height:22px;right:12%;top:calc(2.2rem + env(safe-area-inset-top,0px))}
+.d2{width:14px;height:14px;right:4%;top:calc(5.5rem + env(safe-area-inset-top,0px))}
+.d3{width:30px;height:30px;right:0;top:calc(8rem + env(safe-area-inset-top,0px));opacity:.45}
+.toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--surface);color:var(--fg);border:2px solid var(--yarn);border-radius:99px;padding:.5rem 1rem .5rem .7rem;display:flex;align-items:center;gap:.5rem;font-weight:700;box-shadow:0 6px 20px rgb(0 0 0 / .15);z-index:20}
+.btn:active,.chip:active{transform:scale(.94)}
+.ballhero{cursor:pointer}
+@media (prefers-reduced-motion:no-preference){
+  .deco.d1,.deco.d2{animation:twinkle 2.4s ease-in-out infinite}
+  .deco.d2{animation-delay:.8s}
+  .deco.d3{animation:bob 4s ease-in-out infinite}
+  @keyframes twinkle{50%{transform:scale(.55) rotate(45deg);opacity:.2}}
+  .ballhero.spin{animation:spin .7s ease}
+  @keyframes spin{0%{transform:translateY(0) rotate(0)}40%{transform:translateY(-14px) rotate(180deg)}100%{transform:translateY(0) rotate(360deg)}}
+  .toast.show{animation:pop 1.8s ease both}
+  @keyframes pop{0%{transform:translate(-50%,20px) scale(.8);opacity:0}15%{transform:translate(-50%,0) scale(1.06);opacity:1}25%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{transform:translate(-50%,0);opacity:0}}
+  .badge.pop{animation:badgepop .45s ease}
+  @keyframes badgepop{40%{transform:scale(1.5)}}
+  .tabs a,.subnav a,.chip{transition:transform .15s}
+  .tabs a:hover,.subnav a:hover,.chip:hover{transform:translateY(-2px) rotate(-1.5deg)}
+  .item{animation:rise .5s ease backwards}
+  @keyframes rise{from{transform:translateY(14px)}}
+  .shop .item:nth-child(2){animation-delay:.05s}.shop .item:nth-child(3){animation-delay:.1s}.shop .item:nth-child(4){animation-delay:.15s}.shop .item:nth-child(5){animation-delay:.2s}.shop .item:nth-child(6){animation-delay:.25s}
+}
+.emptyshop{padding:1.5rem;border:2px dashed var(--line);border-radius:20px;text-align:center;color:var(--muted)}
+.guide{border-top:2px dashed var(--line);padding-top:.6rem}
+.guide summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.guide div{margin-top:.5rem;color:var(--muted);font-size:.95rem;white-space:pre-line}
+footer{padding-top:1.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Gốc (0,0) là chân mũi, thân hướng lên -->
+    <g id="s-ch" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="0" cy="-4" rx="5" ry="3"/></g>
+    <g id="s-sl" fill="currentColor"><circle cx="0" cy="-3" r="2.6"/></g>
+    <g id="s-sc" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M0 -11V-1M-5 -6H5"/></g>
+    <g id="s-hdc" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M0 0V-14M-5 -14H5"/></g>
+    <g id="s-dc" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M0 0V-18M-5 -18H5M-4 -8L4 -12"/></g>
+    <g id="s-tr" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M0 0V-22M-5 -22H5M-4 -8L4 -12M-4 -13L4 -17"/></g>
+    <g id="s-inc" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M0 0L-4 -9M0 0L4 -9M-8 -6L0 -12M0 -12L8 -6" transform="translate(0 0)"/></g>
+    <g id="s-dec" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M-4 0L0 -9M4 0L0 -9M-5 -11H5"/></g>
+  <symbol id="ball" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="26" style="fill:var(--yarn)"/>
+      <path d="M12 22Q32 10 52 22M14 50Q32 60 50 50M9 34Q14 28 20 24M55 34Q50 28 44 24" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M52 52Q61 55 57 62" fill="none" style="stroke:var(--yarn)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="24" cy="32" r="2.4" fill="#4a3350"/><circle cx="40" cy="32" r="2.4" fill="#4a3350"/>
+      <path d="M28 38Q32 42 36 38" fill="none" stroke="#4a3350" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="18" cy="38" r="3.2" fill="#fff" fill-opacity=".45"/><circle cx="46" cy="38" r="3.2" fill="#fff" fill-opacity=".45"/>
+    </symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 1C13 8 16 11 23 12C16 13 13 16 12 23C11 16 8 13 1 12C8 11 11 8 12 1Z" style="fill:var(--yarn)"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+<header class="hero">
+  <svg class="deco d1" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+  <svg class="deco d2" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+  <svg class="deco d3" viewBox="0 0 64 64" aria-hidden="true"><use href="#ball"/></svg>
+  <p class="eyebrow">Len · Chart móc tiếng Việt</p>
+  <svg class="ballhero" viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><use href="#ball"/></svg>
+  <h1>Len xinh và chart móc dễ thương.</h1>
+  <p class="lead">Chart là bản vẽ của mẫu móc. Mỗi ký hiệu là một mũi, nên bạn nhìn thấy hình dáng sản phẩm trước khi móc. Trang này gồm bảng ký hiệu, cách đọc và hai chart mẫu.</p>
+  <nav aria-label="Danh mục" class="tabs"><a href="#chart" data-view="chart">Chart</a><a href="#len" data-view="len">Len</a><a href="#buoc-co-ban" data-view="buoc-co-ban">Các bước móc cơ bản</a><a href="#chart-mau" data-view="chart-mau">Chart mẫu</a><a href="#don" data-view="don">Đơn hàng <span id="badge" class="badge" hidden>0</span></a></nav>
+</header>
+
+<section id="chart-ban">
+  <h2>Chart móc bán sẵn</h2>
+  <p class="intro">Mỗi chart gồm sơ đồ ký hiệu, phần viết thành chữ và hướng dẫn móc bằng tiếng Việt. Bấm thêm vào đơn để chọn mua, shop sẽ báo giá khi nhận tin nhắn.</p>
+  <div class="chips" id="chart-filter" role="group" aria-label="Lọc chart"></div>
+  <div class="shop" id="chart-shop"></div>
+</section>
+
+<section id="len-ban">
+  <h2>Len đang bán</h2>
+  <p class="intro">Chọn màu rồi thêm vào đơn. Mỗi lô màu nên mua cùng một lần để không lệch sắc.</p>
+  <div class="chips" id="yarn-filter" role="group" aria-label="Lọc len"></div>
+  <div class="shop" id="yarn-shop"></div>
+</section>
+
+<section id="don-hang">
+  <h2>Đơn của bạn</h2>
+  <div class="order">
+    <div>
+      <ul class="basket" id="basket" aria-live="polite"></ul>
+    </div>
+    <div class="msgbox">
+      <label for="ordermsg">Tin nhắn đặt hàng</label>
+      <textarea id="ordermsg" rows="7" readonly></textarea>
+      <button type="button" class="btn" id="copymsg">Chép tin nhắn</button>
+      <p class="note" id="copystate" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="contact">
+    <div><b>Gửi đơn qua</b><span>Zalo: [điền số Zalo]</span><span>Messenger: [điền link]</span></div>
+    <div><b>Thanh toán</b><span>Chuyển khoản: [điền ngân hàng và số tài khoản]</span><span>Nội dung: tên + món mua</span></div>
+    <div><b>Nhận hàng</b><span>Chart: gửi file PDF qua tin nhắn sau khi nhận thanh toán.</span><span>Len: gửi ship, phí tính theo địa chỉ.</span></div>
+  </div>
+</section>
+
+<section id="guide-index">
+  <h2>Các bước móc cơ bản</h2>
+  <nav class="subnav" aria-label="Mục trong hướng dẫn"><a href="#ky-hieu">Bảng ký hiệu</a><a href="#cach-doc">Cách đọc</a><a href="#mua-len">Chọn len</a></nav>
+</section>
+
+<section id="ky-hieu">
+  <h2>Bảng ký hiệu</h2>
+  <p class="intro">Ký hiệu mô phỏng hình dáng mũi. Mũi càng cao thì ký hiệu càng dài, mỗi lần quàng sợi thêm một gạch chéo. Tên viết tắt theo hệ tiếng Anh (US).</p>
+  <div class="keys">
+    <div class="key"><svg viewBox="-12 -16 24 24" aria-hidden="true"><use href="#s-ch" transform="translate(0 3)"/></svg><span class="ab">ch</span><b>Mũi xích</b><small>Vòng oval nằm ngang.</small></div>
+    <div class="key"><svg viewBox="-12 -16 24 24" aria-hidden="true"><use href="#s-sl" transform="translate(0 3)"/></svg><span class="ab">sl st</span><b>Mũi trượt</b><small>Chấm tròn đặc.</small></div>
+    <div class="key"><svg viewBox="-12 -16 24 24" aria-hidden="true"><use href="#s-sc" transform="translate(0 3)"/></svg><span class="ab">sc</span><b>Móc đơn</b><small>Dấu cộng.</small></div>
+    <div class="key"><svg viewBox="-12 -16 24 24" aria-hidden="true"><use href="#s-hdc" transform="translate(0 6)"/></svg><span class="ab">hdc</span><b>Móc lửng</b><small>Chữ T, không gạch chéo.</small></div>
+    <div class="key"><svg viewBox="-12 -16 24 24" aria-hidden="true"><use href="#s-dc" transform="translate(0 8)"/></svg><span class="ab">dc</span><b>Móc cao</b><small>Chữ T, một gạch chéo.</small></div>
+    <div class="key"><svg viewBox="-12 -16 24 24" aria-hidden="true"><use href="#s-tr" transform="translate(0 10)"/></svg><span class="ab">tr</span><b>Móc cao đôi</b><small>Chữ T, hai gạch chéo.</small></div>
+    <div class="key"><svg viewBox="-12 -16 24 24" aria-hidden="true"><use href="#s-inc" transform="translate(0 7)"/></svg><span class="ab">inc</span><b>Tăng mũi</b><small>Hai thân chung một chân, móc 2 mũi vào 1 mũi.</small></div>
+    <div class="key"><svg viewBox="-12 -16 24 24" aria-hidden="true"><use href="#s-dec" transform="translate(0 6)"/></svg><span class="ab">dec</span><b>Giảm mũi</b><small>Hai chân chụm một thân, gộp 2 mũi thành 1.</small></div>
+  </div>
+</section>
+
+<section id="cach-doc">
+  <h2>Cách đọc một chart</h2>
+  <div class="rules">
+    <div><b>Móc theo hàng</b><p>Đọc từ dưới lên. Hàng lẻ đọc từ phải sang trái, hàng chẵn từ trái sang phải. Nếu bạn thuận tay trái thì đảo ngược chiều.</p></div>
+    <div><b>Móc theo vòng</b><p>Đọc từ tâm ra ngoài, ngược chiều kim đồng hồ. Mỗi vòng nằm trên một đường tròn đồng tâm.</p></div>
+    <div><b>Mũi xích nâng hàng</b><p>Mũi xích ở đầu hàng đưa sợi lên đúng độ cao của mũi tiếp theo. Chart vẽ chúng thành cột oval ở rìa hàng.</p></div>
+    <div><b>Đếm theo cột</b><p>Số ký hiệu trong một hàng chính là số mũi bạn cần có khi xong hàng đó. Đối chiếu để bắt lỗi sớm.</p></div>
+  </div>
+</section>
+
+<section id="mau-index">
+  <h2>Chart mẫu</h2>
+  <p class="intro">Các chart xem trước để bạn thấy cách đọc và cách móc. Muốn có bản PDF đầy đủ, vào mục Chart và thêm vào đơn.</p>
+  <nav class="subnav" aria-label="Danh sách chart mẫu"><a href="#chart-hang">Mẫu 1: Mảng móc cao</a><a href="#chart-vong">Mẫu 2: Đĩa tròn</a><a href="#chart-granny">Mẫu 3: Granny square</a><a href="#chart-vo-so">Mẫu 4: Viền vỏ sò</a><a href="#chart-hoa">Mẫu 5: Hoa 6 cánh</a><a href="#chart-luoi">Mẫu 6: Lưới</a></nav>
+</section>
+
+<section id="chart-hang">
+  <h2>Chart mẫu 1: mảng móc cao</h2>
+  <p class="intro">Mảng 8 mũi, 4 hàng. Khởi đầu bằng 11 mũi xích, hàng 1 móc cao vào mũi xích thứ 4 tính từ kim, rồi mỗi mũi xích đến hết hàng. Ba mũi xích nâng đầu hàng không tính là mũi.</p>
+  <div class="chartbox">
+    <svg id="rowchart" viewBox="0 0 350 215" width="420" role="img" aria-label="Chart mảng móc cao 8 mũi, 4 hàng, đọc từ dưới lên"></svg>
+  </div>
+  <div class="written">
+    <b>Viết thành chữ</b>
+    <span><code>Khởi: ch 11.</code></span>
+    <span><code>H1: dc vào ch thứ 4 từ kim và mỗi ch đến hết hàng (8 dc). Ch 3, lật mảnh.</code></span>
+    <span><code>H2–H4: dc vào 8 mũi của hàng trước. Ch 3, lật mảnh.</code></span>
+  </div>
+</section>
+
+<section id="chart-vong">
+  <h2>Chart mẫu 2: đĩa tròn</h2>
+  <p class="intro">Bắt đầu bằng vòng tròn thần kỳ. Mỗi vòng tăng 6 mũi nên đĩa phẳng và đều, đây là công thức nền cho miếng lót, mũ và thú bông.</p>
+  <div class="chartbox">
+    <svg id="roundchart" viewBox="-110 -110 220 220" width="360" role="img" aria-label="Chart 4 vòng móc đơn từ vòng tròn thần kỳ, tăng 6 mũi mỗi vòng"></svg>
+  </div>
+  <div class="written">
+    <b>Viết thành chữ</b>
+    <span><code>V1: 6 sc vào vòng tròn thần kỳ (6).</code></span>
+    <span><code>V2: 2 sc vào mỗi mũi (12).</code></span>
+    <span><code>V3: *1 sc, 2 sc vào mũi kế* lặp lại 6 lần (18).</code></span>
+    <span><code>V4: *2 sc, 2 sc vào mũi kế* lặp lại 6 lần (24).</code></span>
+  </div>
+</section>
+
+<section id="chart-granny">
+  <h2>Chart mẫu 3: granny square</h2>
+  <p class="intro">Ô vuông kinh điển, móc theo vòng, mỗi góc là một khe xích. Chart vẽ 3 vòng, bạn có thể móc thêm vòng cho ô to hơn bằng cách lặp lại quy tắc của vòng 3.</p>
+  <div class="chartbox">
+    <svg id="grannychart" viewBox="-115 -115 230 230" width="400" role="img" aria-label="Chart granny square 3 vòng, các cụm 3 mũi móc cao và khe xích ở góc"></svg>
+  </div>
+  <div class="written">
+    <b>Viết thành chữ</b>
+    <span><code>V1: ch 4, vòng tròn thần kỳ. Ch 3, 2 dc, ch 2, *3 dc, ch 2* lặp 3 lần, sl st vào ch 3 đầu vòng (4 cụm).</code></span>
+    <span><code>V2: sl st đến khe xích góc. Ch 3, 2 dc, ch 2, 3 dc vào cùng khe, ch 1. *3 dc, ch 2, 3 dc vào khe góc kế, ch 1* lặp lại, sl st (8 cụm).</code></span>
+    <span><code>V3: vào khe góc làm 3 dc, ch 2, 3 dc. Ch 1, 3 dc vào khe ch 1 ở giữa cạnh, ch 1, rồi sang góc kế. Lặp lại, sl st (12 cụm).</code></span>
+  </div>
+</section>
+
+<section id="chart-vo-so">
+  <h2>Chart mẫu 4: viền vỏ sò</h2>
+  <p class="intro">Hàng viền gồm các cụm 5 mũi móc cao xòe từ một mũi gốc, xen kẽ mũi móc đơn. Mẫu này hay dùng làm viền khăn, chăn và váy em bé.</p>
+  <div class="chartbox">
+    <svg id="shellchart" viewBox="0 0 300 100" width="460" role="img" aria-label="Chart viền vỏ sò: hàng móc đơn ở dưới, các vỏ sò 5 mũi móc cao xòe lên trên"></svg>
+  </div>
+  <div class="written">
+    <b>Viết thành chữ</b>
+    <span><code>Lặp lại (6 mũi): bỏ 2 mũi, 5 dc vào mũi kế, bỏ 2 mũi, 1 sc vào mũi kế.</code></span>
+    <span><code>Cuối hàng: sc vào mũi cuối, ch 1, lật mảnh để móc hàng tiếp theo.</code></span>
+  </div>
+</section>
+
+<section id="chart-hoa">
+  <h2>Chart mẫu 5: hoa 6 cánh</h2>
+  <p class="intro">Vòng 1 là 12 mũi móc đơn. Vòng 2 mỗi cánh hoa là một cụm 5 mũi xòe ra từ một mũi gốc, cách nhau một mũi. Dùng làm hoa trang trí, kết hợp thành áo hay túi.</p>
+  <div class="chartbox">
+    <svg id="flowerchart" viewBox="-90 -90 180 180" width="340" role="img" aria-label="Chart hoa 6 cánh: vòng 12 mũi móc đơn và 6 cụm cánh hoa 5 mũi"></svg>
+  </div>
+  <div class="written">
+    <b>Viết thành chữ</b>
+    <span><code>V1: 12 sc vào vòng tròn thần kỳ (12).</code></span>
+    <span><code>V2: *sl st vào mũi kế, vào mũi tiếp theo làm hdc, dc, tr, dc, hdc, bỏ 1 mũi* lặp lại 6 lần (6 cánh).</code></span>
+  </div>
+</section>
+
+<section id="chart-luoi">
+  <h2>Chart mẫu 6: mảng lưới</h2>
+  <p class="intro">Mẫy móc cao xen mũi xích tạo ô thông, nhẹ và nhanh. Dùng làm khăn, túi lưới, rèm nhỏ và áo mùa hè. Chart này cũng là nền của kiểu filet (móc ô tạo hình).</p>
+  <div class="chartbox">
+    <svg id="meshchart" viewBox="0 0 350 160" width="420" role="img" aria-label="Chart mảng lưới 4 hàng: móc cao xen mũi xích"></svg>
+  </div>
+  <div class="written">
+    <b>Viết thành chữ</b>
+    <span><code>Khởi: ch số chẵn + 3 (ví dụ ch 15 cho 6 ô).</code></span>
+    <span><code>H1: dc vào ch thứ 8 từ kim, *ch 1, bỏ 1 ch, dc vào ch kế* đến hết hàng. Ch 4, lật mảnh.</code></span>
+    <span><code>H2–H4: *dc vào dc, ch 1, bỏ 1 mũi* đến hết, dc cuối vào ch thứ 3 của ch 4 đầu hàng trước. Ch 4, lật mảnh.</code></span>
+  </div>
+  <p class="note">Số mũi khởi đầu có thể khác tùy mẫu bạn dịch. Hãy đối chiếu lại với chart gốc.</p>
+</section>
+
+<section id="mua-len">
+  <h2>Mua len: chọn loại nào, mua bao nhiêu</h2>
+  <p class="intro">Chọn đúng sợi quyết định sản phẩm trông thế nào và bạn móc có dễ không. Dưới đây là bảng so sánh nhanh các loại hay gặp.</p>
+  <div class="tablewrap" tabindex="0">
+  <table>
+    <thead><tr><th>Chất liệu</th><th>Đặc điểm</th><th>Hợp với</th><th>Lưu ý</th></tr></thead>
+    <tbody>
+      <tr><td>Cotton</td><td>Bền, thấm hút, ít co giãn</td><td>Lót ly, túi, khăn lau, đồ mùa hè</td><td>Hơi cứng tay, móc lâu có thể mỏi</td></tr>
+      <tr><td>Len sữa</td><td>Mềm, trơn, dễ nhìn mũi, nhiều màu</td><td>Thú bông, đồ em bé, khăn</td><td>Có thể xù nhẹ sau thời gian dài</td></tr>
+      <tr><td>Acrylic</td><td>Nhẹ, rẻ, nhiều màu, dễ giặt</td><td>Mũ, khăn, chăn</td><td>Không thấm hút, có thể xù</td></tr>
+      <tr><td>Len lông cừu (wool)</td><td>Ấm, đàn hồi tốt</td><td>Áo, khăn mùa lạnh</td><td>Có thể ngứa da, cần giặt nhẹ</td></tr>
+      <tr><td>Chenille, len nhung</td><td>Rất mềm, dày dặn</td><td>Thú bông mềm, chăn</td><td>Khó nhìn mũi, người mới nên tránh</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 class="sub">Đọc nhãn trên cuộn len</h3>
+  <div class="rules">
+    <div><b>Khối lượng và chiều dài</b><p>Ví dụ 50 g / 120 m. Hai cuộn cùng gram nhưng khác mét là hai độ dày khác nhau.</p></div>
+    <div><b>Cỡ kim khuyên dùng</b><p>Đây là gợi ý của nhà sản xuất. Hãy móc mẫu thử để chỉnh theo tay mình.</p></div>
+    <div><b>Lô màu (dye lot)</b><p>Cùng màu nhưng khác lô có thể lệch sắc. Mua đủ len trong một lần và cùng lô.</p></div>
+    <div><b>Thành phần và cách giặt</b><p>Cho biết bạn có giặt máy được không. Giữ nhãn đến khi xong sản phẩm.</p></div>
+  </div>
+
+  <h3 class="sub">Mua bao nhiêu len cho một món</h3>
+  <div class="tablewrap" tabindex="0">
+  <table>
+    <thead><tr><th>Sản phẩm</th><th>Sợi trung bình (worsted)</th></tr></thead>
+    <tbody>
+      <tr><td>Lót ly</td><td class="num">15 – 25 g</td></tr>
+      <tr><td>Thú bông nhỏ</td><td class="num">40 – 60 g</td></tr>
+      <tr><td>Mũ người lớn</td><td class="num">80 – 120 g</td></tr>
+      <tr><td>Khăn quàng dài</td><td class="num">150 – 250 g</td></tr>
+      <tr><td>Chăn em bé</td><td class="num">400 – 600 g</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Đây là mức ước lượng. Lượng len thực tế phụ thuộc mẫu, độ chặt tay và cỡ kim. Nên mua dư khoảng 10–15% và ưu tiên mẫu gốc ghi rõ số gám hoặc số mét.</p>
+
+  <h3 class="sub">Mẹo khi mua</h3>
+  <div class="tips">
+    <div><b>Mua thử 1–2 cuộn trước</b><p>Móc mẫu thử 10 × 10 cm rồi mới mua số lượng lớn.</p></div>
+    <div><b>Màu trên ảnh có thể lệch</b><p>Ảnh online phụ thuộc ánh sáng và màn hình. Hỏi shop ảnh thực hoặc màu thử.</p></div>
+    <div><b>Chụp ảnh nhãn len</b><p>Khi cần mua thêm, nhãn giúp bạn tìm đúng màu, lô và loại sợi.</p></div>
+    <div><b>Mua cùng lúc, cùng lô</b><p>Đặc biệt với áo và chăn, nơi màu lệch rất dễ thấy.</p></div>
+  </div>
+</section>
+
+<footer>Tập đọc chart bằng cách móc thử từng hàng. Sau vài lần, bạn sẽ nhìn ký hiệu và thấy luôn hình dáng của mũi.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><use href="#ball"/></svg><span id="toasttext"></span></div>
+</div>
+
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+  function use(parent,id,x,y,rot){var u=el("use",{href:"#"+id,transform:"translate("+x+" "+y+")"+(rot?" rotate("+rot+")":"")},parent);return u}
+  function label(parent,x,y,t,anchor){var e=el("text",{x:x,y:y,"text-anchor":anchor||"start"},parent);e.textContent=t;return e}
+
+  /* Chart hàng: 8 cột móc cao, 4 hàng, chuỗi xích 11 mũi ở đáy */
+  var r=document.getElementById("rowchart");
+  var x0=60,dx=22,chainY=205;
+  for(var c=0;c<=10;c++){use(r,"s-ch",x0+c*dx,chainY)}
+  label(r,x0-4,chainY+6,"xích 11","end");
+  for(var row=1;row<=4;row++){
+    var baseY=chainY-14-(row-1)*32;
+    el("line",{x1:x0-14,x2:x0+7*dx+14,y1:baseY+2,y2:baseY+2,stroke:"var(--grid)","stroke-width":1},r);
+    for(var c2=0;c2<8;c2++){use(r,"s-dc",x0+c2*dx,baseY)}
+    var odd=row%2===1;
+    var sx=odd?x0+8.7*dx:x0-1.5*dx;
+    for(var k=0;k<3;k++){use(r,"s-ch",sx,baseY-k*6+2)}
+    label(r,300,baseY-6,"H"+row+(odd?"  ←":"  →"));
+  }
+
+  /* Chart vòng: vòng tròn thần kỳ + 4 vòng sc */
+  var o=document.getElementById("roundchart");
+  [22,40,58,76].forEach(function(R){el("circle",{cx:0,cy:0,r:R,fill:"none",stroke:"var(--grid)","stroke-width":1},o)});
+  el("circle",{cx:0,cy:0,r:12,fill:"none",stroke:"var(--yarn)","stroke-width":2.5},o);
+  var rounds=[{n:6,R:22},{n:12,R:40},{n:18,R:58},{n:24,R:76}];
+  rounds.forEach(function(rd){
+    for(var i=0;i<rd.n;i++){
+      var a=-(i+0.5)*360/rd.n; /* ngược chiều kim đồng hồ */
+      var rad=a*Math.PI/180;
+      use(o,"s-sc",(rd.R*Math.sin(rad)).toFixed(2),(-rd.R*Math.cos(rad)).toFixed(2),a.toFixed(2));
+    }
+  });
+  rounds.forEach(function(rd,i){label(o,-105,-rd.R+4-(i>0?0:0),"V"+(i+1)+" ("+rd.n+")")});
+  label(o,0,4,"","middle");
+
+  /* Granny square: 3 vòng. Góc nằm ở 45°, 135°, 225°, 315° */
+  var g=document.getElementById("grannychart");
+  function pos(R,deg){var a=deg*Math.PI/180;return [(R*Math.sin(a)).toFixed(2),(-R*Math.cos(a)).toFixed(2)]}
+  function cluster(R,deg){var step=(8/R)*57.3;for(var j=-1;j<=1;j++){var a=deg+j*step,p=pos(R,a);use(g,"s-dc",p[0],p[1],a.toFixed(2))}}
+  function ch(R,deg,n){var p=pos(R,deg);if(n===2){var a=pos(R,deg-4),b=pos(R,deg+4);use(g,"s-ch",a[0],a[1],deg-4);use(g,"s-ch",b[0],b[1],deg+4)}else{use(g,"s-ch",p[0],p[1],deg)}}
+  [26,52,80].forEach(function(R){el("circle",{cx:0,cy:0,r:R,fill:"none",stroke:"var(--grid)","stroke-width":1},g)});
+  el("circle",{cx:0,cy:0,r:10,fill:"none",stroke:"var(--yarn)","stroke-width":2.5},g);
+  for(var q=0;q<4;q++){
+    var side=q*90,corner=q*90+45;
+    cluster(26,side); ch(28,corner,2);
+    cluster(52,corner-17); cluster(52,corner+17); ch(52,corner,2); ch(54,side,1);
+    cluster(80,corner-17); cluster(80,corner+17); ch(80,corner,2); cluster(80,side); ch(80,side+15,1); ch(80,side-15,1);
+  }
+  label(g,-110,-100,"V1");label(g,-110,-72,"V2");label(g,-110,-44,"V3");
+
+  /* Viền vỏ sò: hàng sc ở dưới, vỏ sò 5 dc xòe lên */
+  var s=document.getElementById("shellchart");
+  var sx0=30,sdx=20,sy=88;
+  for(var m=0;m<13;m++){use(s,"s-sc",sx0+m*sdx,sy)}
+  [3,9].forEach(function(col){
+    var cx=sx0+col*sdx;
+    [-44,-22,0,22,44].forEach(function(rt){use(s,"s-dc",cx,sy-12,rt)});
+  });
+  [0,6,12].forEach(function(col){use(s,"s-sc",sx0+col*sdx,sy-30)});
+  label(s,6,96,"H trước");
+
+  /* Hoa 6 cánh: vòng 12 sc + 6 cánh 5 mũi */
+  var f=document.getElementById("flowerchart");
+  [20,34].forEach(function(R){el("circle",{cx:0,cy:0,r:R,fill:"none",stroke:"var(--grid)","stroke-width":1},f)});
+  el("circle",{cx:0,cy:0,r:8,fill:"none",stroke:"var(--yarn)","stroke-width":2.5},f);
+  for(var i1=0;i1<12;i1++){var a1=i1*30+15,p1=pos2(20,a1);use(f,"s-sc",p1[0],p1[1],a1)}
+  for(var i2=0;i2<6;i2++){
+    var base=i2*60+30,pb=pos2(34,base);
+    [[-36,"s-hdc"],[-18,"s-dc"],[0,"s-tr"],[18,"s-dc"],[36,"s-hdc"]].forEach(function(t){use(f,t[1],pb[0],pb[1],base+t[0])});
+  }
+  function pos2(R,deg){var a=deg*Math.PI/180;return [(R*Math.sin(a)).toFixed(2),(-R*Math.cos(a)).toFixed(2)]}
+
+  /* Lưới: 4 hàng, 6 dc xen 5 ch */
+  var mz=document.getElementById("meshchart");
+  var mx0=60,mdx=22;
+  for(var rw=1;rw<=4;rw++){
+    var by=140-(rw-1)*36,od=rw%2===1;
+    el("line",{x1:mx0-12,x2:mx0+10*mdx+12,y1:by+2,y2:by+2,stroke:"var(--grid)","stroke-width":1},mz);
+    for(var cc=0;cc<=10;cc++){
+      if(cc%2===0){use(mz,"s-dc",mx0+cc*mdx,by)}else{use(mz,"s-ch",mx0+cc*mdx,by-8)}
+    }
+    var stx=od?mx0+11.2*mdx:mx0-1.2*mdx;
+    for(var kk=0;kk<4;kk++){use(mz,"s-ch",stx,by-kk*5+2)}
+    label(mz,305,by-6,"H"+rw+(od?"  ←":"  →"));
+  }
+})();
+</script>
+<script>
+(function(){
+  /* Dữ liệu mẫu: sửa tên, giá, màu ở đây */
+  /* Chart bán: thêm vào đây khi dịch xong. Ví dụ:
+     {id:"c1",name:"Tên chart",kind:"Theo hàng",level:"Dễ",img:"ảnh.jpg",guide:"Các bước móc viết bằng chữ"} */
+  var charts=[];
+  var COLORS=[{n:"Hồng phấn",h:"#f2c4cf"},{n:"Hồng đậm",h:"#ff8fb3"},{n:"Vàng",h:"#f2c14e"},{n:"Xanh lá",h:"#7fb99a"},{n:"Xanh dương",h:"#4f7cac"},{n:"Đen",h:"#2b2f3a"}];
+  var yarns=[
+    {id:"y1",cat:"Len sữa",name:"Len sữa 50 g",info:"Milk cotton, sợi trung bình, mềm và dễ nhìn mũi",price:22000,colors:COLORS},
+    {id:"y2",cat:"Cotton",name:"Cotton 100 g",info:"Cotton sợi trung bình, bền, hợp lót ly và túi",price:48000,colors:COLORS},
+    {id:"y3",cat:"Acrylic",name:"Acrylic 100 g",info:"Nhẹ, dễ giặt, hợp mũ khăn và chăn",price:32000,colors:COLORS},
+    {id:"y4",cat:"Combo",name:"Combo thử màu",info:"5 cuộn len sữa 50 g, shop chọn màu hợp nhau",price:99000,colors:null}
+  ];
+  var basket=[];
+  function money(n){return n.toLocaleString("vi-VN")+"đ"}
+  /* Gắn ảnh: thêm img:"đường-dẫn" vào dữ liệu món. Chưa có ảnh thì hiện ô chờ. */
+  function photo(i){
+    var p=document.createElement("div");p.className="photo";
+    if(i.img){var im=document.createElement("img");im.src=i.img;im.alt=i.name;im.loading="lazy";p.appendChild(im)}
+    else{p.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ball"/></svg><span>Ảnh sản phẩm</span>'}
+    return p;
+  }
+  var chartShop=document.getElementById("chart-shop"),yarnShop=document.getElementById("yarn-shop");
+
+  charts.forEach(function(c){
+    var d=document.createElement("article");d.className="item";d.dataset.tags=c.kind+"|"+c.level;
+    d.appendChild(photo(c));
+    d.insertAdjacentHTML("beforeend","<h3>"+c.name+"</h3><div class='meta'><span class='pill'>"+c.kind+"</span><span class='pill'>"+c.level+"</span><span class='pill'>PDF tiếng Việt</span></div><div class='row'><button type='button' class='btn'>Thêm vào đơn</button></div>");
+    if(c.guide){d.querySelector(".row").insertAdjacentHTML("beforebegin","<details class='guide'><summary>Hướng dẫn móc</summary><div>"+c.guide+"</div></details>")}
+    d.querySelector("button").addEventListener("click",function(){add({key:c.id,name:"Chart "+c.name,price:c.price,once:true})});
+    chartShop.appendChild(d);
+  });
+
+  if(!charts.length){
+    document.getElementById("chart-filter").hidden=true;
+    chartShop.insertAdjacentHTML("beforebegin","<p class='emptyshop'>Chart đang được dịch, sắp lên kệ.</p>");
+  }
+
+  yarns.forEach(function(y){
+    var d=document.createElement("article");d.className="item";
+    d.dataset.tags=y.cat;d.appendChild(photo(y));
+    d.insertAdjacentHTML("beforeend","<h3>"+y.name+"</h3><p class='note'>"+y.info+"</p>");
+    var chosen=null,nameEl=null;
+    if(y.colors){
+      var sw=document.createElement("div");sw.className="swatches";
+      nameEl=document.createElement("span");nameEl.className="swname";nameEl.textContent="Chọn màu";
+      y.colors.forEach(function(col){
+        var b=document.createElement("button");b.type="button";b.className="sw";b.style.background=col.h;b.setAttribute("aria-label",col.n);b.setAttribute("aria-pressed","false");
+        b.addEventListener("click",function(){chosen=col.n;nameEl.textContent=col.n;sw.querySelectorAll(".sw").forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true")});
+        sw.appendChild(b);
+      });
+      d.appendChild(sw);d.appendChild(nameEl);
+    }
+    d.insertAdjacentHTML("beforeend","<div class='row'><button type='button' class='btn'>Thêm vào đơn</button></div>");
+    d.querySelector(".btn").addEventListener("click",function(){
+      if(y.colors&&!chosen){nameEl.textContent="Hãy chọn một màu trước";return}
+      add({key:y.id+(chosen||""),name:y.name+(chosen?" - "+chosen:""),price:y.price});
+    });
+    yarnShop.appendChild(d);
+  });
+
+  var toastTimer;
+  function toast(t){
+    var el=document.getElementById("toast");document.getElementById("toasttext").textContent=t;
+    el.hidden=false;el.classList.remove("show");void el.offsetWidth;el.classList.add("show");
+    clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.hidden=true},1800);
+  }
+  function add(it){
+    toast("Đã thêm "+it.name);
+    var f=basket.filter(function(b){return b.key===it.key})[0];
+    if(f){if(!it.once)f.qty++}else{basket.push({key:it.key,name:it.name,price:it.price,qty:1})}
+    render();
+  }
+  function render(){
+    var ul=document.getElementById("basket");ul.innerHTML="";
+    var total=0,lines=[];
+    if(!basket.length){ul.innerHTML="<li class='empty'>Chưa có món nào. Thêm chart hoặc len ở trên.</li>"}
+    basket.forEach(function(b,i){
+      total+=b.price*b.qty;
+      lines.push("- "+b.name+(b.qty>1?" x"+b.qty:"")+"");
+      var li=document.createElement("li");
+      li.innerHTML="<span>"+b.name+(b.qty>1?" × "+b.qty:"")+"</span><span><button type='button' class='rm' aria-label='Bỏ khỏi đơn'>×</button></span>";
+      li.querySelector(".rm").addEventListener("click",function(){basket.splice(i,1);render()});
+      ul.appendChild(li);
+    });
+    var cnt=basket.reduce(function(s,b){return s+b.qty},0),bd=document.getElementById("badge");bd.textContent=cnt;bd.hidden=!cnt;bd.classList.remove("pop");void bd.offsetWidth;if(cnt)bd.classList.add("pop");
+    document.getElementById("ordermsg").value=basket.length?"Chào shop, mình muốn đặt:\n"+lines.join("\n")+""+"\nTên và địa chỉ nhận (nếu mua len): ":"";
+  }
+  document.getElementById("copymsg").addEventListener("click",function(){
+    var ta=document.getElementById("ordermsg"),st=document.getElementById("copystate");
+    if(!ta.value){st.textContent="Đơn đang trống.";return}
+    function fallback(){ta.select();st.textContent="Đã chọn sẵn nội dung, hãy chép thủ công."}
+    try{navigator.clipboard.writeText(ta.value).then(function(){st.textContent="Đã chép. Dán vào Zalo hoặc Messenger của shop."},fallback)}catch(e){fallback()}
+  });
+  render();
+  var bh=document.querySelector(".ballhero");
+  if(bh)bh.addEventListener("click",function(){bh.classList.remove("spin");void bh.getBoundingClientRect();bh.classList.add("spin")});
+
+  /* Bộ lọc theo loại */
+  function chips(boxId,shopEl,labels){
+    var box=document.getElementById(boxId);
+    labels.forEach(function(l,i){
+      var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=l;b.setAttribute("aria-pressed",i===0?"true":"false");
+      b.addEventListener("click",function(){
+        box.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");
+        shopEl.querySelectorAll(".item").forEach(function(it){it.hidden=!(i===0||it.dataset.tags.split("|").indexOf(l)>-1)});
+      });
+      box.appendChild(b);
+    });
+  }
+  chips("chart-filter",chartShop,["Tất cả","Theo hàng","Theo vòng","Dễ","Vừa"]);
+  chips("yarn-filter",yarnShop,["Tất cả","Len sữa","Cotton","Acrylic","Combo"]);
+
+  /* Chia mục theo hash */
+  var V={"chart":["chart-ban"],"len":["len-ban"],"don":["don-hang"],
+    "buoc-co-ban":["guide-index","ky-hieu","cach-doc","mua-len"],
+    "chart-mau":["mau-index","chart-hang","chart-vong","chart-granny","chart-vo-so","chart-hoa","chart-luoi"]};
+  function route(){
+    var h=location.hash.slice(1)||"chart",view=V[h]?h:null;
+    if(!view){Object.keys(V).forEach(function(k){if(V[k].indexOf(h)>-1)view=k})}
+    if(!view){view="chart";h="chart"}
+    Object.keys(V).forEach(function(k){V[k].forEach(function(id){var e=document.getElementById(id);if(e)e.hidden=(k!==view)})});
+    document.querySelectorAll(".tabs a").forEach(function(a){if(a.dataset.view===view)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+    var t=h!==view?document.getElementById(h):null;
+    if(t)t.scrollIntoView();else window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",route);
+  route();
+})();
+</script>
